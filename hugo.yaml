@@ -65,7 +65,7 @@ params:
     content: |-
       My work starts with a business problem, not a dataset. For three years I was a Business Analyst on the Supplier Quality & Analytics team at JCB India: I gathered requirements from internal stakeholders, used SQL and automated Power BI dashboards to find what was driving supplier defects, and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers through to process fixes at their plants. That work reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.
 
-      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business. On a client engagement for a local bakery-cafe, I'm the point of contact with the owners, and we built a demand forecast, an inventory planner, an online ordering site and a stock scanner that together turn sales data into a daily purchase plan. I'm looking for Summer 2027 internships and full-time roles in business analysis, consulting, supply chain and product analytics.
+      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business. On a client engagement for a local bakery-cafe, I'm the point of contact with the owners, and we built a data pipeline, a demand forecast, an inventory planner, an online ordering site and a stock scanner that together turn sales data into a daily purchase plan. I'm looking for Summer 2027 internships and full-time roles in business analysis, consulting, supply chain and product analytics.
     skills:
       enable: true
       title: "Tools and methods:"
@@ -129,9 +129,9 @@ params:
         content: |-
           **Client problem:** A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Aug 2026 - present; client kept anonymous.)
 
-          **Approach:** Loaded 18,000 point-of-sale rows into Supabase (PostgreSQL), cleaned them with SQL views, and built a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.
+          **Approach:** Built a data pipeline in Supabase (PostgreSQL) that cleans 18,000 point-of-sale rows with SQL views and brings in orders from the online ordering site and phone stock scans. On top of it sits a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.
 
-          **Delivery:** An online ordering site and a phone stock scanner feed the same database. The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.
+          **Delivery:** The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.
         badges:
           - "Python"
           - "SQL"
