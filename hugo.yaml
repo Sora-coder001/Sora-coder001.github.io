@@ -41,7 +41,7 @@ params:
     intro: "Hi, my name is"
     title: "Sourabh."
     subtitle: "I find out why operations underperform, then work with teams to fix it."
-    content: "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes, which cut commodity issues PPM by 79% and leakages by 48%. Now completing an MS in Business Analytics and Information Management at Purdue, where I built the data foundation and inventory planner for a bakery-cafe client."
+    content: "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes, which cut commodity issues PPM by 79% and leakages by 48%. Now completing an MS in Business Analytics and Information Management at Purdue, where I'm delivering a demand forecasting and inventory planning system for a bakery-cafe client."
     image: /images/me.jpg
     roundImage: true
     bottomImage:
@@ -65,7 +65,7 @@ params:
     content: |-
       My work starts with a business problem, not a dataset. For three years I was a Business Analyst on the Supplier Quality & Analytics team at JCB India: I gathered requirements from internal stakeholders, used SQL and automated Power BI dashboards to find what was driving supplier defects, and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers through to process fixes at their plants. That work reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.
 
-      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business. On a five-person client engagement for a local bakery-cafe, I'm the team's point of contact with the owners, and I built the data foundation and the inventory planner that turns the team's demand forecast into a daily purchase plan. I'm looking for Summer 2027 internships and full-time roles in business analysis, consulting, supply chain and product analytics.
+      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business. On a client engagement for a local bakery-cafe, I'm the point of contact with the owners, and we built a demand forecast, an inventory planner, an online ordering site and a stock scanner that together turn sales data into a daily purchase plan. I'm looking for Summer 2027 internships and full-time roles in business analysis, consulting, supply chain and product analytics.
     skills:
       enable: true
       title: "Tools and methods:"
@@ -125,15 +125,13 @@ params:
   projects:
     enable: true
     items:
-      - title: "Bakery-Cafe Inventory Planning: Client Engagement"
+      - title: "Bakery-Cafe Demand & Inventory Planning: Client Engagement"
         content: |-
-          **Client problem:** A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Five-person team, Aug 2026 - present; client kept anonymous.)
+          **Client problem:** A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Aug 2026 - present; client kept anonymous.)
 
-          **My role:** Team point of contact with the owners; built the data foundation and the inventory planner. Teammates built the demand forecast, a phone stock scanner and an online ordering site.
+          **Approach:** Loaded 18,000 point-of-sale rows into Supabase (PostgreSQL), cleaned them with SQL views, and built a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.
 
-          **Approach:** Loaded 18,000 point-of-sale rows into Supabase (PostgreSQL), cleaned them with SQL views, and added a recipes layer that turns product sales into ingredient usage. The Python planner converts the weekly forecast into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.
-
-          **Delivery:** Runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.
+          **Delivery:** An online ordering site and a phone stock scanner feed the same database. The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.
         badges:
           - "Python"
           - "SQL"
