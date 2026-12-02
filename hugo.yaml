@@ -5,7 +5,7 @@ theme: hugo-profile
 
 params:
   title: "Sourabh Salunke"
-  description: "Business Analyst with three years of experience turning operational data into decisions, now pursuing an MS in Business Analytics and Information Management at Purdue University."
+  description: "Business Analyst who uses data to diagnose operational problems and works with stakeholders to fix them. MS in Business Analytics and Information Management at Purdue University."
   favicon: "/fav.png"
   copyright: "Sourabh Salunke."
   useBootstrapCDN: false
@@ -40,8 +40,8 @@ params:
     enable: true
     intro: "Hi, my name is"
     title: "Sourabh."
-    subtitle: "I turn operational data into decisions leaders act on."
-    content: "Business Analyst with 3 years at JCB India, where my Power BI dashboards and root-cause analysis with 20+ suppliers cut commodity issues PPM by 79% and leakages by 48%. Now pursuing an MS in Business Analytics and Information Management at Purdue, building predictive models, data pipelines and inventory planning tools with SQL and Python."
+    subtitle: "I find out why operations underperform, then work with teams to fix it."
+    content: "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes, which cut commodity issues PPM by 79% and leakages by 48%. Now completing an MS in Business Analytics and Information Management at Purdue, where I built the data foundation and inventory planner for a bakery-cafe client."
     image: /images/me.jpg
     roundImage: true
     bottomImage:
@@ -63,21 +63,23 @@ params:
     enable: true
     title: "About Me"
     content: |-
-      I spent three years as a Business Analyst on the Supplier Quality & Analytics team at JCB India. I gathered requirements from internal stakeholders, led root-cause analysis with 20+ international and domestic suppliers, and built automated Power BI dashboards and KPI trackers that reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.
+      My work starts with a business problem, not a dataset. For three years I was a Business Analyst on the Supplier Quality & Analytics team at JCB India: I gathered requirements from internal stakeholders, used SQL and automated Power BI dashboards to find what was driving supplier defects, and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers through to process fixes at their plants. That work reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.
 
-      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business, adding Python, predictive modeling and database skills to my SQL and Power BI foundation. Recent projects include an ad click prediction model and an industry practicum where I built the data pipeline and the inventory planner for a small-business client, now running on a daily schedule against a live database. I'm looking for Summer 2027 internships and full-time roles in business analysis, BI engineering and product analytics.
+      I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business. On a five-person client engagement for a local bakery-cafe, I'm the team's point of contact with the owners, and I built the data foundation and the inventory planner that turns the team's demand forecast into a daily purchase plan. I'm looking for Summer 2027 internships and full-time roles in business analysis, consulting, supply chain and product analytics.
     skills:
       enable: true
-      title: "Tools I work with:"
+      title: "Tools and methods:"
       items:
-        - "SQL"
-        - "Python (Pandas, NumPy, Matplotlib, Seaborn, TensorFlow)"
+        - "SQL (PostgreSQL / Supabase, BigQuery)"
+        - "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost)"
         - "Power BI"
-        - "BigQuery"
         - "Advanced Excel"
-        - "Statistical Modeling"
-        - "SAP"
-        - "Lean Six Sigma"
+        - "SAP MM"
+        - "GitHub Actions"
+        - "Root-cause analysis (8D, 5-Why)"
+        - "Lean Six Sigma and SPC"
+        - "Inventory planning and safety stock"
+        - "Statistical modeling"
 
   experience:
     enable: true
@@ -87,11 +89,11 @@ params:
           - name: "Business Analyst (Assistant Manager), Supplier Quality & Analytics"
             date: "Jul 2023 - Jul 2026"
             content: |
-              - Gathered requirements from internal stakeholders and led root-cause analysis with 20+ international and domestic suppliers, driving process improvements at supplier plants.
+              - Gathered requirements from internal stakeholders and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers, working with them on process improvements at their plants.
               - Analyzed field failure data and performance metrics across 20+ supplier accounts using SQL, Power BI and statistical analysis to isolate key drivers, recommending targeted improvements that reduced commodity issues PPM by 79% (2024-2025).
-              - Built a Power BI dashboard monitoring leakages, turning raw quality data into recommendations for stakeholder presentations and cutting leakages by 48% (75% at four key suppliers).
-              - Developed automated dashboards to track A-class component replacements, proposing process fixes to stakeholders that cut replacements by 40%+ (2024-mid-2026).
-              - Ran biweekly fluid contamination tracking in Power BI, consolidating performance reports to test hypotheses, locate root causes, and partner with plant leaders to eliminate issues at the 2 underperforming facilities.
+              - Built a Power BI leakage-monitoring dashboard, turning raw quality data into recommendations for cross-functional leadership and cutting leakages by 48% (75% at four key suppliers).
+              - Developed automated KPI dashboards to track high-value A-class component replacements, scoping process fixes with stakeholders that cut replacements by 40%+ (2024-mid-2026).
+              - Monitored fluid contamination in incoming supplier parts biweekly through a Power BI dashboard to keep machines running smoothly; flagged the 2 highest-contamination suppliers, assessed their processes against JCB standards, and worked with them to close the gaps, eliminating both concerns.
 
   education:
     enable: true
@@ -123,8 +125,15 @@ params:
   projects:
     enable: true
     items:
-      - title: "Bakery Demand & Inventory Analytics"
-        content: "Five-person team project (Aug 2026 - ongoing) for a small bakery-cafe: a weekly demand forecast, a phone stock scanner, an online ordering site and an inventory planner. I built the data foundation, loading 18,000 point-of-sale rows into a shared Supabase (PostgreSQL) database, cleaning them with SQL views and adding the ingredients and recipes layer that turns sales into ingredient usage. On top of it I wrote the Python inventory planner: it converts the weekly forecast into a purchase plan under periodic-review, reorder-point and two-bin policies, allowing for shelf life, lead times, pack sizes and expiry. It runs daily on GitHub Actions and writes the plan and a product- and ingredient-level dashboard back to the database for the owner's admin page."
+      - title: "Bakery-Cafe Inventory Planning: Client Engagement"
+        content: |-
+          **Client problem:** A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Five-person team, Aug 2026 - present; client kept anonymous.)
+
+          **My role:** Team point of contact with the owners; built the data foundation and the inventory planner. Teammates built the demand forecast, a phone stock scanner and an online ordering site.
+
+          **Approach:** Loaded 18,000 point-of-sale rows into Supabase (PostgreSQL), cleaned them with SQL views, and added a recipes layer that turns product sales into ingredient usage. The Python planner converts the weekly forecast into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.
+
+          **Delivery:** Runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.
         badges:
           - "Python"
           - "SQL"
@@ -140,7 +149,12 @@ params:
           name: "Team repo"
           link: https://github.com/santiagovelasquezchang/bakery-demand-forecasting
       - title: "Ad Click Prediction"
-        content: "Class competition scored on ROC-AUC, predicting click probability for 20,000 ad impressions with only a 1.35% click rate. Flagged missing-value sentinels as features, engineered tenure and session ratios, and blended Random Forest, Extra Trees, LightGBM, XGBoost and logistic regression using out-of-fold weights from 5-fold stratified CV. Best ensemble reached 0.798 OOF AUC."
+        content: |-
+          **Problem:** Rank 20,000 ad impressions by click probability when only 1.35% of the 60,000 training impressions were clicked, so accuracy is meaningless and the competition is scored on ROC-AUC.
+
+          **Approach:** Flagged missing-value sentinels as features, engineered tenure and session ratios, and blended Random Forest, Extra Trees, LightGBM, XGBoost and logistic regression, with blend weights optimized on out-of-fold predictions from stratified 5-fold CV.
+
+          **Result:** 0.798 out-of-fold ROC-AUC. Logistic regression was weaker alone but earned real weight in the blend because its errors differed from the tree models'.
         badges:
           - "Python"
           - "Classification"
@@ -152,7 +166,10 @@ params:
           - icon: fab fa-github
             url: https://github.com/Sora-coder001/Ad-prediction-model-
       - title: "Stock Market: Data Visualization & Price Forecasting"
-        content: "Analyzed historical prices for four companies with NumPy and Pandas, visualized price and volume trends, computed 9-, 14- and 44-day moving averages and average daily returns, and evaluated cross-stock correlation with Seaborn. Built an LSTM model in TensorFlow to forecast future prices. August 2022."
+        content: |-
+          **Question:** How have four companies' prices moved, and how closely do they move together?
+
+          **Approach:** Analyzed historical prices with NumPy and Pandas, visualized price and volume trends, computed 9-, 14- and 44-day moving averages and average daily returns, and evaluated cross-stock correlation with Seaborn. Built an LSTM model in TensorFlow to forecast future prices. August 2022.
         badges:
           - "Python"
           - "Pandas"
@@ -162,7 +179,7 @@ params:
 
   contact:
     enable: true
-    content: "I'm open to Summer 2027 internships and full-time roles, and happy to talk about analytics, dashboards, or forecasting. The easiest way to reach me is by email."
+    content: "I'm open to Summer 2027 internships and full-time roles in business analysis, consulting and supply chain analytics. If you have an operational problem you think data could help with, I'd like to hear about it. The easiest way to reach me is by email."
     btnName: "Email me"
     btnLink: "mailto:Ssalunk@purdue.edu"
 
