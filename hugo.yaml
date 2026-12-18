@@ -150,9 +150,9 @@ params:
         content: |-
           **Problem:** A 65-store coffee chain heard about store problems days late, usually once a bad review had gone viral. (Oct - Dec 2026.)
 
-          **Approach:** Consolidated three point-of-sale systems in BigQuery, streamed live sales and reviews through Pub/Sub, loaded file deliveries with a Cloud Run function, and had Gemini label every review by topic and sentiment hourly. Scheduled checks email a manager through Cloud Monitoring; an ARIMA_PLUS model forecasts 14 days of revenue.
+          **Approach:** Consolidated three point-of-sale systems into one BigQuery schema, with live sales and reviews streaming through Pub/Sub and file deliveries loaded by a Cloud Run function that deduplicates by source_file before reloading. An hourly query labels every review by topic and sentiment through AI.GENERATE, validating output so malformed responses are retried rather than stored. Scheduled checks every 15 minutes email a manager through Cloud Monitoring, and an ARIMA_PLUS model forecasts 14 days of revenue.
 
-          **Result:** Caught a 12-review one-star burst at a single store within 20 minutes. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.
+          **Result:** Caught a 12-review one-star burst at a single store within 20 minutes, and a drink selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.
         badges:
           - "Google Cloud"
           - "BigQuery"
