@@ -146,6 +146,23 @@ params:
         featured:
           name: "Team repo"
           link: https://github.com/santiagovelasquezchang/bakery-demand-forecasting
+      - title: "Real-Time Retail Data Pipeline on Google Cloud"
+        content: |-
+          **Problem:** A 65-store coffee chain found out about store-level problems days late. A broken espresso machine drew angry reviews all Thursday afternoon, and leadership heard about it the following Monday from a customer post that had gone viral. Nobody was reading the review stream. (Oct - Dec 2026.)
+
+          **Approach:** Consolidated three separate point-of-sale systems into one BigQuery schema, stacking the normalized orders with UNION ALL and a source_system column. Archive files land in a Cloud Storage bucket and are loaded by a Python Cloud Run function on an Eventarc object.finalized trigger; the function deletes a file's prior rows by source_file before reloading, so a redelivered file is never counted twice, then calls a clean.refresh() stored procedure. Live sales and reviews arrive on Pub/Sub topics and are written straight into date-partitioned tables by BigQuery subscriptions. An hourly scheduled query calls Gemini in-warehouse through AI.GENERATE with a typed output_schema to label every new review by topic and sentiment, validating each response against the allowed label set so malformed output is retried rather than stored. Anomaly checks run as scheduled queries every 15 minutes, overwriting small tables in an alerts dataset that Cloud Monitoring policies watch on last-executed-job row count. A BigQuery ML ARIMA_PLUS model forecasts 14 days of revenue, and Looker Studio reads a view that UNNESTs multi-topic labels so a review tagged with two topics is not double counted.
+
+          **Result:** The one-star-burst check caught 12 one-star reviews at a single store within 20 minutes, and the drink-spike check caught a chai latte selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments across a 50-review benchmark. The forecast landed inside its 80% prediction interval on 11 of 12 days, the one miss falling $19 below the lower bound. Seven weeks of operation cost $21.29 - $12.16 of BigQuery analysis across 3.03 TiB scanned, $5.39 of Vertex AI and $3.73 of Cloud Run - projecting to roughly $140/year at current volume. Least privilege throughout: the inbound feed holds Storage Object Creator and nothing else, the loader runs under its own service account, and member PII sits behind a view.
+        badges:
+          - "Google Cloud"
+          - "BigQuery"
+          - "Pub/Sub"
+          - "Cloud Run"
+          - "SQL"
+          - "Gemini / LLM"
+          - "BigQuery ML"
+          - "Looker Studio"
+          - "Data Pipelines"
       - title: "Ad Click Prediction"
         content: |-
           **Problem:** Rank 20,000 ad impressions by click probability when only 1.35% of the 60,000 training impressions were clicked, so accuracy is meaningless and the competition is scored on ROC-AUC.
