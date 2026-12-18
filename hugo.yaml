@@ -148,11 +148,11 @@ params:
           link: https://github.com/santiagovelasquezchang/bakery-demand-forecasting
       - title: "Real-Time Retail Data Pipeline on Google Cloud"
         content: |-
-          **Problem:** A 65-store coffee chain learned about store-level problems days late: a broken espresso machine drew angry reviews all afternoon, and leadership only heard once a customer post went viral. (Oct - Dec 2026.)
+          **Problem:** A 65-store coffee chain heard about store problems days late, usually once a bad review had gone viral. (Oct - Dec 2026.)
 
-          **Approach:** Consolidated three point-of-sale systems into one BigQuery schema, with live sales and reviews arriving on Pub/Sub and file deliveries loaded by a Cloud Run function on an Eventarc trigger. An hourly scheduled query labels each review by topic and sentiment through AI.GENERATE, validating output so malformed responses are retried rather than stored. Anomaly checks run every 15 minutes into an alerts dataset Cloud Monitoring watches, and an ARIMA_PLUS model in BigQuery ML forecasts 14 days of revenue.
+          **Approach:** Consolidated three point-of-sale systems in BigQuery, streamed live sales and reviews through Pub/Sub, loaded file deliveries with a Cloud Run function, and had Gemini label every review by topic and sentiment hourly. Scheduled checks email a manager through Cloud Monitoring; an ARIMA_PLUS model forecasts 14 days of revenue.
 
-          **Result:** Alerts caught 12 one-star reviews at one store within 20 minutes, and a drink selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held inside its 80% interval on 11 of 12 days. Seven weeks cost $21.29, about $140/year at this volume.
+          **Result:** Caught a 12-review one-star burst at a single store within 20 minutes. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.
         badges:
           - "Google Cloud"
           - "BigQuery"
