@@ -1,0 +1,23 @@
+{{- /* Icon set for project flows. One 80x80 grid, one stroke weight. */ -}}
+<svg class="flow__icon draw" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+{{- if eq . "receipt" }}<path d="M18 6h44v70l-7-5-8 5-7-5-7 5-8-5-7 5z"/><path d="M28 24h24M28 38h24M28 52h14"/>
+{{- else if eq . "db" }}<ellipse cx="40" cy="16" rx="26" ry="9"/><path d="M14 16v48c0 5 12 9 26 9s26-4 26-9V16M14 40c0 5 12 9 26 9s26-4 26-9"/>
+{{- else if eq . "bars" }}<path d="M8 72h66"/><path d="M16 72V50M32 72V40M48 72V30M64 72V14"/><path d="M14 30 34 16l14 8 18-16m-12 0h12v12"/>
+{{- else if eq . "recipe" }}<path d="M8 40h64c0 18-14 32-32 32S8 58 8 40z"/><path d="M26 30c-4-6 4-10 0-18M40 30c-4-6 4-10 0-18M54 30c-4-6 4-10 0-18"/>
+{{- else if eq . "list" }}<rect x="12" y="6" width="56" height="70" rx="6"/><path d="M22 26l5 5 9-10M22 44l5 5 9-10M22 62l5 5 9-10"/><path d="M42 28h16M42 46h16M42 64h12"/>
+{{- else if eq . "store" }}<path d="M8 30 16 8h48l8 22"/><path d="M8 30c0 7 6 11 12 11s12-4 12-11c0 7 6 11 12 11s12-4 12-11c0 7 4 11 10 11s10-4 10-11"/><path d="M14 41v34h52V41"/><path d="M32 75V56h16v19"/>
+{{- else if eq . "stream" }}<path d="M6 24h44m-10-10 10 10-10 10"/><path d="M6 44h60m-10-10 10 10-10 10"/><path d="M6 64h36m-10-10 10 10-10 10"/>
+{{- else if eq . "spark" }}<path d="M36 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M62 50l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+{{- else if eq . "bell" }}<path d="M18 58c6-6 6-14 6-24a16 16 0 0 1 32 0c0 10 0 18 6 24z"/><path d="M33 66a7 7 0 0 0 14 0"/><path d="M40 10V6"/><path d="M66 18l6-4M14 18 8 14"/>
+{{- else if eq . "ads" }}<rect x="6" y="20" width="50" height="38" rx="5"/><rect x="16" y="10" width="50" height="38" rx="5"/><rect x="26" y="30" width="48" height="40" rx="5"/><path d="M34 42h24M34 54h14"/>
+{{- else if eq . "sliders" }}<path d="M14 10v60M40 10v60M66 10v60"/><circle cx="14" cy="50" r="7"/><circle cx="40" cy="26" r="7"/><circle cx="66" cy="44" r="7"/>
+{{- else if eq . "models" }}<circle cx="18" cy="20" r="9"/><circle cx="62" cy="20" r="9"/><circle cx="40" cy="40" r="9"/><circle cx="18" cy="62" r="9"/><circle cx="62" cy="62" r="9"/>
+{{- else if eq . "merge" }}<path d="M8 12c24 0 20 28 44 28M8 40h44M8 68c24 0 20-28 44-28"/><circle cx="64" cy="40" r="10"/>
+{{- else if eq . "rank" }}<path d="M10 14h58M10 32h46M10 50h34M10 68h22"/><path d="M76 66V18m-8 8 8-8 8 8"/>
+{{- else if eq . "candles" }}<path d="M16 10v60M40 20v50M64 6v58"/><rect x="9" y="22" width="14" height="30" rx="2"/><rect x="33" y="34" width="14" height="22" rx="2"/><rect x="57" y="16" width="14" height="30" rx="2"/>
+{{- else if eq . "trend" }}<path d="M6 60C20 30 30 66 44 40s22-28 32-30"/><path d="M6 68C24 56 40 56 76 26"/>
+{{- else if eq . "percent" }}<path d="M66 12 14 68"/><circle cx="20" cy="20" r="10"/><circle cx="60" cy="60" r="10"/>
+{{- else if eq . "grid" }}<rect x="8" y="8" width="64" height="64" rx="4"/><path d="M29 8v64M51 8v64M8 29h64M8 51h64"/>
+{{- else if eq . "net" }}<circle cx="12" cy="22" r="6"/><circle cx="12" cy="58" r="6"/><circle cx="40" cy="12" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="40" cy="68" r="6"/><circle cx="68" cy="40" r="6"/><path d="M18 22l16-10M18 22l16 18M18 58l16-18M18 58l16 10M46 12l16 28M46 40h16M46 68l16-28"/>
+{{- end }}
+</svg>

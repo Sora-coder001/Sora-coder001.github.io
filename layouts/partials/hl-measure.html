@@ -1,0 +1,4 @@
+{{- /* Marks only named model-accuracy figures inside approach text (not targets like service levels). */ -}}
+{{- $s := . | htmlEscape -}}
+{{- $s = replaceRE `(\d+(?:\.\d+)?% store-level weekly WAPE)` `<span class="hl">$1</span>` $s -}}
+{{- $s | safeHTML -}}

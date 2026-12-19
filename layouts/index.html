@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{- $d := hugo.Data.portfolio -}}
+{{- $resume := fileExists (printf "static/%s" $d.contact.resume_pdf) -}}
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top">{{ $d.site.title }}</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        {{- range $d.navigation }}
+        <li><a href="#{{ . | urlize }}">{{ . }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="hero__hi" data-enter="0">
+        <img src="{{ $d.site.photo | relURL }}" alt="" width="120" height="120">
+        <span>{{ $d.hero.greeting }} <strong>{{ $d.hero.name }}</strong><br><small>{{ $d.hero.role }} · {{ $d.hero.location }}</small></span>
+      </p>
+      <h1 id="hero-title" class="hero__title" data-enter="1">{{ $d.hero.headline }}</h1>
+      <p class="hero__sum" data-enter="2">{{ $d.hero.summary }}</p>
+      <div class="actions" data-enter="3">
+        <a class="btn" href="mailto:{{ $d.contact.email }}">Email me</a>
+        <a class="link" href="{{ $d.contact.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>
+        <a class="link" href="{{ $d.contact.github }}" rel="noopener" target="_blank">GitHub</a>
+        {{- if $resume }}<a class="link" href="{{ $d.contact.resume_pdf | relURL }}">Resume (PDF)</a>{{ end }}
+      </div>
+    </div>
+    <ul class="facets" data-enter="4" aria-label="At a glance">
+      {{- range $d.facets }}
+      <li><a class="facet" href="{{ .href }}"><span class="facet__k">{{ .label }}</span><span class="facet__v">{{ .value }}</span><span class="facet__n">{{ .note }}</span></a></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  {{ partial "rule.html" }}
+
+  <section class="sec wrap about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="sec__title">{{ $d.about.title }}</h2>
+    <div class="about__grid">
+      <div class="prose reveal">
+        {{- range $d.about.paragraphs }}<p>{{ partial "hl.html" . }}</p>{{ end }}
+      </div>
+    </div>
+    <div class="tools reveal">
+      <h3 class="tools__title">Tools and methods</h3>
+      <ul class="tools__list">
+        {{- range $d.about.tools_and_methods }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+
+  {{ partial "rule.html" }}
+
+  <section class="sec wrap" id="experience" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="sec__title">Experience</h2>
+    {{- range $d.experience }}
+    <article class="job reveal">
+      <header class="job__head">
+        <h3 class="job__title">{{ .title }}</h3>
+        <p class="job__meta">{{ .company }}, {{ .location }} · {{ .dates }}</p>
+      </header>
+      <ul class="job__list">
+        {{- range .bullets }}<li class="reveal">{{ partial "hl.html" . }}</li>{{ end }}
+      </ul>
+    </article>
+    {{- end }}
+  </section>
+
+  <section class="sec board" id="projects" aria-labelledby="proj-title">
+    <div class="wrap">
+      <h2 id="proj-title" class="sec__title">Projects</h2>
+      {{- range $i, $p := $d.projects }}
+      {{- $problem := or .client_problem .problem .question }}
+      {{- $problemLabel := cond (isset . "question") "Question" (cond (isset . "client_problem") "Client problem" "Problem") }}
+      {{- $result := or .result .delivery }}
+      {{- $resultLabel := cond (isset . "result") "Result" "Delivery" }}
+      {{- if ne $i 0 }}<div class="rule rule--in" aria-hidden="true"><svg class="draw" viewBox="0 0 1000 12" preserveAspectRatio="none"><path d="M2 7C120 3 260 9 400 6s300-5 440-1 120 3 156 1"/></svg></div>{{ end }}
+      <article class="proj reveal">
+        <div class="proj__side">
+          <h3 class="proj__title">{{ .title }}</h3>
+          {{- with .summary }}<p class="proj__sum">{{ . }}</p>{{ end }}
+          <p class="proj__tools">{{ delimit .tools " · " }}</p>
+          {{- with .links }}
+          <p class="proj__links">{{ range . }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .label }}</a>{{ end }}</p>
+          {{- end }}
+        </div>
+        <div class="proj__main">
+          {{- with .flow }}{{ $flow := . }}
+          <ol class="flow" aria-label="How it works">
+            {{- range $k, $st := . }}
+            <li class="flow__step{{ if eq (add $k 1) (len $flow) }} flow__step--end{{ end }}" style="{{ printf "--k: %d" $k | safeCSS }}">
+              <span class="flow__badge">{{ partial "flow-icon.html" $st.icon }}</span>
+              <span class="flow__label">{{ $st.label }}</span>
+              <span class="flow__detail">{{ $st.detail }}</span>
+            </li>
+            {{- end }}
+          </ol>
+          {{- end }}
+        <dl class="proj__body">
+          {{- with $problem }}<div><dt>{{ $problemLabel }}</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with $result }}<div class="proj__result"><dt>{{ $resultLabel }}</dt><dd>{{ partial "hl.html" . }}</dd></div>{{ end }}
+          {{- with .approach }}<div class="proj__how"><dt class="vh">Approach</dt><dd><details><summary>Methodology</summary><p>{{ partial "hl-measure.html" . }}</p></details></dd></div>{{ end }}
+        </dl>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="sec wrap" id="education" aria-labelledby="edu-title">
+    <h2 id="edu-title" class="sec__title">Education</h2>
+    <div class="edu">
+      <div class="edu__col">
+        {{- range $d.education }}
+        <article class="edu__item reveal">
+          <h3>{{ .degree }}</h3>
+          <p class="edu__school">{{ if .url }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .school }}</a>{{ else }}{{ .school }}{{ end }}</p>
+          <p class="edu__dates">{{ .dates }}</p>
+          {{- with .coursework }}<p class="edu__course">Coursework: {{ delimit . ", " }}</p>{{ end }}
+        </article>
+        {{- end }}
+      </div>
+      <div class="edu__col">
+        <h3 class="edu__sub reveal">Leadership and certifications</h3>
+        {{- range $d.leadership_and_certifications }}
+        <article class="edu__item edu__item--small reveal">
+          <h4>{{ .title }}</h4>
+          <p>{{ .details }}</p>
+        </article>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{ partial "rule.html" }}
+
+  <section class="sec wrap contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="contact__title reveal">{{ $d.contact.title }}</h2>
+    <p class="contact__text reveal">{{ $d.contact.text }}</p>
+    <div class="actions actions--big reveal">
+      <a class="btn btn--big" href="mailto:{{ $d.contact.email }}">Email me</a>
+      <a class="contact__mail link" href="mailto:{{ $d.contact.email }}">{{ $d.contact.email }}</a>
+    </div>
+    <p class="contact__more reveal">
+      <a class="link" href="{{ $d.contact.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>
+      <a class="link" href="{{ $d.contact.github }}" rel="noopener" target="_blank">GitHub</a>
+      {{- if $resume }}<a class="link" href="{{ $d.contact.resume_pdf | relURL }}">Resume (PDF)</a>{{ end }}
+    </p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>{{ $d.footer.copyright }}</p>
+  <p class="foot__links">{{ range $d.footer.links }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .label }}</a>{{ end }}</p>
+</footer>
+{{ end }}

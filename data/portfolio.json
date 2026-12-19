@@ -1,0 +1,338 @@
+{
+  "site": {
+    "url": "https://sora-coder001.github.io/",
+    "title": "Sourabh Salunke",
+    "description": "Business Analyst with 3 years at JCB India, now completing an MS in Business Analytics and Information Management at Purdue.",
+    "link_preview_image": "images/preview.png",
+    "photo": "images/me.jpg",
+    "resume_pdf": "Sourabh_Salunke_Resume.pdf"
+  },
+  "navigation": [
+    "About",
+    "Experience",
+    "Projects",
+    "Education",
+    "Contact"
+  ],
+  "hero": {
+    "greeting": "Hi, my name is",
+    "name": "Sourabh.",
+    "role": "Business Analyst",
+    "location": "West Lafayette, IN",
+    "headline": "I find out why operations underperform, then work with teams to fix it.",
+    "summary": "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes. Now completing an MS in Business Analytics and Information Management at Purdue, where I'm delivering a demand forecasting and inventory planning system for a bakery-cafe client.",
+    "buttons": [
+      {
+        "label": "Connect on LinkedIn",
+        "url": "https://www.linkedin.com/in/sourabh-salunke-370214203/"
+      },
+      {
+        "label": "View resume (PDF)",
+        "url": "Sourabh_Salunke_Resume.pdf"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Sora-coder001"
+      }
+    ]
+  },
+  "about": {
+    "title": "About me",
+    "paragraphs": [
+      "I'm a Business Analyst who starts with the business problem, not the dataset. For three years on JCB India's Supplier Quality & Analytics team, I gathered requirements from internal stakeholders, used SQL and automated Power BI dashboards to pinpoint what was driving supplier defects, and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers through to process fixes at their plants. That work reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.",
+      "I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business, adding demand forecasting, predictive modeling and cloud data pipelines to that foundation. I'm interested in roles across business analytics, product management, consulting and supply chain, wherever data needs to become a decision people act on."
+    ],
+    "tools_and_methods": [
+      "SQL (PostgreSQL / Supabase, BigQuery)",
+      "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost)",
+      "Power BI",
+      "Advanced Excel",
+      "SAP MM",
+      "GitHub Actions",
+      "Root-cause analysis (8D, 5-Why)",
+      "Lean Six Sigma and SPC",
+      "Inventory planning and safety stock",
+      "Statistical modeling"
+    ]
+  },
+  "experience": [
+    {
+      "company": "JCB India",
+      "location": "Pune, India",
+      "title": "Business Analyst (Assistant Manager), Supplier Quality & Analytics",
+      "dates": "Jul 2023 – Jul 2026",
+      "bullets": [
+        "Gathered requirements from internal stakeholders and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers, working with them on process improvements at their plants.",
+        "Analyzed field failure data and performance metrics across 20+ supplier accounts using SQL, Power BI and statistical analysis to isolate key drivers, recommending targeted improvements that reduced commodity issues PPM by 79% (2024-2025).",
+        "Built a Power BI leakage-monitoring dashboard, turning raw quality data into recommendations for cross-functional leadership and cutting leakages by 48% (75% at four key suppliers).",
+        "Developed automated KPI dashboards to track high-value A-class component replacements, scoping process fixes with stakeholders that cut replacements by 40%+ (2024-mid-2026).",
+        "Monitored fluid contamination in incoming supplier parts biweekly through a Power BI dashboard to keep machines running smoothly; flagged the 2 highest-contamination suppliers, assessed their processes against JCB standards, and worked with them to close the gaps, eliminating both concerns."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Bakery-Cafe Demand & Inventory Planning: Client Engagement",
+      "client_problem": "A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Aug 2026 - present; client kept anonymous.)",
+      "approach": "Built a data pipeline in Supabase (PostgreSQL) that cleans 18,000 point-of-sale rows with SQL views and brings in orders from the online ordering site and phone stock scans. On top of it sits a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.",
+      "delivery": "The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.",
+      "tools": [
+        "Python",
+        "SQL",
+        "Supabase / PostgreSQL",
+        "Data Pipelines",
+        "Inventory Planning",
+        "Dashboarding",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "My repo",
+          "url": "https://github.com/Sora-coder001/bakery-inventory-planner"
+        },
+        {
+          "label": "Team repo",
+          "url": "https://github.com/santiagovelasquezchang/bakery-demand-forecasting"
+        }
+      ],
+      "illustration": "bakery",
+      "flow": [
+        {
+          "icon": "receipt",
+          "label": "POS sales",
+          "detail": "18,000 transactions plus online and phone orders"
+        },
+        {
+          "icon": "db",
+          "label": "Supabase",
+          "detail": "data cleaned through SQL views"
+        },
+        {
+          "icon": "bars",
+          "label": "Weekly forecast",
+          "detail": "top 18 products, three demand scenarios"
+        },
+        {
+          "icon": "recipe",
+          "label": "Recipes",
+          "detail": "forecast sales converted to ingredient usage"
+        },
+        {
+          "icon": "list",
+          "label": "Purchase plan",
+          "detail": "137 raw materials, refreshed daily"
+        }
+      ],
+      "summary": "I worked with a team of four to help a local bakery-cafe replace intuition-based ordering with data-driven inventory planning. Together we built a dashboard that turns each week's demand forecast into a purchase plan, and I built the automated data pipeline that powers the forecasting models and the cafe's website."
+    },
+    {
+      "title": "Real-Time Retail Data Pipeline on Google Cloud",
+      "problem": "A 65-store coffee chain heard about store problems days late, usually once a bad review had gone viral. (Oct - Dec 2026.)",
+      "approach": "Consolidated three point-of-sale systems into one BigQuery schema, with live sales and reviews streaming through Pub/Sub and file deliveries loaded by a Cloud Run function that deduplicates by source_file before reloading. An hourly query labels every review by topic and sentiment through AI.GENERATE, validating output so malformed responses are retried rather than stored. Scheduled checks every 15 minutes email a manager through Cloud Monitoring, and an ARIMA_PLUS model forecasts 14 days of revenue.",
+      "result": "Caught a 12-review one-star burst at a single store within 20 minutes, and a drink selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.",
+      "tools": [
+        "Google Cloud",
+        "BigQuery",
+        "Pub/Sub",
+        "Cloud Run",
+        "SQL",
+        "Gemini / LLM",
+        "BigQuery ML"
+      ],
+      "links": [],
+      "illustration": "cloud",
+      "flow": [
+        {
+          "icon": "store",
+          "label": "3 POS systems",
+          "detail": "sales and reviews from 65 stores"
+        },
+        {
+          "icon": "stream",
+          "label": "Pub/Sub + Cloud Run",
+          "detail": "streaming and deduplicated batch loads"
+        },
+        {
+          "icon": "db",
+          "label": "BigQuery",
+          "detail": "unified data schema"
+        },
+        {
+          "icon": "spark",
+          "label": "AI.GENERATE",
+          "detail": "hourly topic and sentiment classification"
+        },
+        {
+          "icon": "bell",
+          "label": "Alerts + forecast",
+          "detail": "15-minute checks, 14-day ARIMA forecast"
+        }
+      ],
+      "summary": "For a 65-store coffee chain that learned of store issues days after they occurred, I developed a real-time analytics pipeline on Google Cloud that monitors sales and customer reviews and alerts managers to anomalies. The system detected a surge of one-star reviews at a single store within 20 minutes, at an operating cost of about $140 per year."
+    },
+    {
+      "title": "Ad Click Prediction",
+      "problem": "Rank 20,000 ad impressions by click probability when only 1.35% of the 60,000 training impressions were clicked, so accuracy is meaningless and the competition is scored on ROC-AUC.",
+      "approach": "Flagged missing-value sentinels as features, engineered tenure and session ratios, and blended Random Forest, Extra Trees, LightGBM, XGBoost and logistic regression, with blend weights optimized on out-of-fold predictions from stratified 5-fold CV.",
+      "result": "0.798 out-of-fold ROC-AUC. Logistic regression was weaker alone but earned real weight in the blend because its errors differed from the tree models'.",
+      "tools": [
+        "Python",
+        "Classification",
+        "Feature Engineering",
+        "Ensemble Modeling",
+        "LightGBM / XGBoost",
+        "Cross-Validation"
+      ],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/Sora-coder001/Ad-prediction-model-"
+        }
+      ],
+      "illustration": "ad",
+      "flow": [
+        {
+          "icon": "ads",
+          "label": "60,000 impressions",
+          "detail": "1.35% click-through rate"
+        },
+        {
+          "icon": "sliders",
+          "label": "Features",
+          "detail": "missing-value indicators, session ratios"
+        },
+        {
+          "icon": "models",
+          "label": "5 models",
+          "detail": "RF, Extra Trees, LightGBM, XGBoost, LR"
+        },
+        {
+          "icon": "merge",
+          "label": "Ensemble",
+          "detail": "weights optimised on out-of-fold CV"
+        },
+        {
+          "icon": "rank",
+          "label": "Ranked 20,000",
+          "detail": "0.798 ROC-AUC"
+        }
+      ],
+      "summary": "Because only 1.35% of training impressions resulted in a click, overall accuracy was a misleading measure of performance. I developed an ensemble of five models that ranks impressions by click probability, achieving an out-of-fold ROC-AUC of 0.798."
+    },
+    {
+      "title": "Stock Market: Data Visualization & Price Forecasting",
+      "question": "How have four companies’ prices moved, and how closely do they move together?",
+      "approach": "Analyzed historical prices with NumPy and Pandas, visualized price and volume trends, computed 9-, 14- and 44-day moving averages and average daily returns, and evaluated cross-stock correlation with Seaborn. Built an LSTM model in TensorFlow to forecast future prices. August 2022.",
+      "tools": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "TensorFlow"
+      ],
+      "links": [],
+      "illustration": "stock",
+      "flow": [
+        {
+          "icon": "candles",
+          "label": "Prices",
+          "detail": "historical data for 4 companies"
+        },
+        {
+          "icon": "trend",
+          "label": "Moving averages",
+          "detail": "9-, 14- and 44-day"
+        },
+        {
+          "icon": "percent",
+          "label": "Daily returns",
+          "detail": "average return per stock"
+        },
+        {
+          "icon": "grid",
+          "label": "Correlation",
+          "detail": "co-movement across stocks"
+        },
+        {
+          "icon": "net",
+          "label": "LSTM forecast",
+          "detail": "built in TensorFlow"
+        }
+      ],
+      "summary": "I analysed the historical price behaviour of four publicly traded companies using moving averages, daily returns and cross-stock correlation. I then developed an LSTM model in TensorFlow to forecast future price movements."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science in Business Analytics and Information Management",
+      "school": "Purdue University, Daniels School of Business",
+      "url": "https://business.purdue.edu/",
+      "dates": "2026 – Expected Aug 2027",
+      "coursework": [
+        "Data Mining",
+        "Business Analysis",
+        "Management of Organizational Data"
+      ]
+    },
+    {
+      "degree": "Bachelor of Technology in Mechanical Engineering",
+      "school": "COEP Technological University, Pune, India",
+      "dates": "2019 – Jul 2023"
+    }
+  ],
+  "leadership_and_certifications": [
+    {
+      "title": "Structure Subsystem Engineer, COEP's Satellite Initiative (CSAT)",
+      "details": "Part-time, Feb 2020 - Dec 2021. Developed a deployable aluminum solar sail mechanism, tested and refined its deployment through iterative design cycles, and contributed to the design of an H-shaped Yagi-Uda antenna holding system."
+    },
+    {
+      "title": "Learn to Program: The Fundamentals",
+      "details": "University of Toronto, December 2025."
+    },
+    {
+      "title": "Data Science Bootcamp",
+      "details": "Udemy, August 2022."
+    }
+  ],
+  "contact": {
+    "title": "Get in touch",
+    "text": "I'm open to full-time roles in business analysis, consulting and supply chain analytics. If you have an operational problem you think data could help with, I'd like to hear about it. The easiest way to reach me is by email.",
+    "email": "Ssalunk@purdue.edu",
+    "linkedin": "https://www.linkedin.com/in/sourabh-salunke-370214203/",
+    "github": "https://github.com/Sora-coder001",
+    "resume_pdf": "Sourabh_Salunke_Resume.pdf"
+  },
+  "footer": {
+    "copyright": "© Sourabh Salunke.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Sora-coder001"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sourabh-salunke-370214203/"
+      }
+    ]
+  },
+  "facets": [
+    {
+      "label": "Current",
+      "value": "MS in Business Analytics, Purdue",
+      "note": "Daniels School of Business · 2026 – Aug 2027",
+      "href": "#education"
+    },
+    {
+      "label": "Previous",
+      "value": "Business Analyst, JCB India",
+      "note": "Supplier Quality & Analytics · 2023 – 2026",
+      "href": "#experience"
+    },
+    {
+      "label": "Focus",
+      "value": "Forecasting, data pipelines and machine learning",
+      "note": "Four projects, from a bakery-cafe engagement to Google Cloud",
+      "href": "#projects"
+    }
+  ]
+}

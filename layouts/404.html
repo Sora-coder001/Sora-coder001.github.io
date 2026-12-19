@@ -1,0 +1,8 @@
+{{ define "title" }}Page not found · {{ site.Title }}{{ end }}
+{{ define "main" }}
+<main id="main" class="wrap notfound">
+  <h1 class="hero__title">Page not found.</h1>
+  <p class="hero__sum">The page you requested does not exist or has moved. All content is available on the home page.</p>
+  <div class="actions"><a class="btn" href="{{ "/" | relURL }}">Return to home page</a></div>
+</main>
+{{ end }}

@@ -1,0 +1,4 @@
+{{- /* Escapes a sentence and wraps its measured results (percentages and closed-out phrases) in chalk highlights. */ -}}
+{{- $s := . | htmlEscape -}}
+{{- $s = replaceRE `(\d+(?:\.\d+)?%\+?|eliminating both concerns|\d+(?:\.\d+)?x its normal rate|0\.\d{3} out-of-fold ROC-AUC)` `<span class="hl">$1</span>` $s -}}
+{{- $s | safeHTML -}}
