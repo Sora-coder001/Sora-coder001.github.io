@@ -16,31 +16,33 @@
 
 <main id="main">
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <div class="hero__copy">
-      <p class="hero__hi" data-enter="0">
-        <img src="{{ $d.site.photo | relURL }}" alt="" width="120" height="120">
-        <span>{{ $d.hero.greeting }} <strong>{{ $d.hero.name }}</strong><br><small>{{ $d.hero.role }} · {{ $d.hero.location }}</small></span>
-      </p>
-      <h1 id="hero-title" class="hero__title" data-enter="1">{{ $d.hero.headline }}</h1>
-      <p class="hero__sum" data-enter="2">{{ $d.hero.summary }}</p>
-      <div class="actions" data-enter="3">
+    <div class="hero__name-col">
+      <h1 id="hero-title" class="hero__name" data-enter="0">{{ range $i, $w := split $d.site.title " " }}<span>{{ $w }}</span>{{ end }}</h1>
+      <p class="hero__role" data-enter="1">{{ $d.hero.role }} · {{ $d.hero.location }}</p>
+      <div class="actions" data-enter="2">
         <a class="btn" href="mailto:{{ $d.contact.email }}">Email me</a>
-        <a class="link" href="{{ $d.contact.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>
+        <a class="btn btn--ghost" href="{{ $d.contact.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>
         <a class="link" href="{{ $d.contact.github }}" rel="noopener" target="_blank">GitHub</a>
         {{- if $resume }}<a class="link" href="{{ $d.contact.resume_pdf | relURL }}">Resume (PDF)</a>{{ end }}
       </div>
     </div>
-    <ul class="facets" data-enter="4" aria-label="At a glance">
-      {{- range $d.facets }}
-      <li><a class="facet" href="{{ .href }}"><span class="facet__k">{{ .label }}</span><span class="facet__v">{{ .value }}</span><span class="facet__n">{{ .note }}</span></a></li>
-      {{- end }}
-    </ul>
+    <figure class="hero__photo" data-enter="1">
+      <img src="{{ $d.site.photo | relURL }}" alt="Portrait of {{ $d.site.title }}" width="640" height="640">
+    </figure>
+    <div class="hero__side" data-enter="2">
+      <p class="hero__tagline">{{ $d.hero.headline }}</p>
+      <ul class="now" aria-label="At a glance">
+        {{- range $d.facets }}
+        <li><a href="{{ .href }}"><span class="now__k">{{ .label }}</span><span class="now__v">{{ .value }}</span><span class="now__n">{{ .note }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
   </section>
 
   {{ partial "rule.html" }}
 
   <section class="sec wrap about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title" class="sec__title">{{ $d.about.title }}</h2>
+    <header class="sec__head"><h2 id="about-title" class="sec__title">{{ $d.about.title }}</h2></header>
     <div class="about__grid">
       <div class="prose reveal">
         {{- range $d.about.paragraphs }}<p>{{ partial "hl.html" . }}</p>{{ end }}
@@ -57,7 +59,7 @@
   {{ partial "rule.html" }}
 
   <section class="sec wrap" id="experience" aria-labelledby="exp-title">
-    <h2 id="exp-title" class="sec__title">Experience</h2>
+    <header class="sec__head"><h2 id="exp-title" class="sec__title">Experience</h2><span class="sec__meta">{{ len $d.experience }} {{ cond (eq (len $d.experience) 1) "role" "roles" }}</span></header>
     {{- range $d.experience }}
     <article class="job reveal">
       <header class="job__head">
@@ -73,7 +75,7 @@
 
   <section class="sec board" id="projects" aria-labelledby="proj-title">
     <div class="wrap">
-      <h2 id="proj-title" class="sec__title">Projects</h2>
+      <header class="sec__head"><h2 id="proj-title" class="sec__title">Projects</h2><span class="sec__meta">{{ len $d.projects }} projects</span></header>
       {{- range $i, $p := $d.projects }}
       {{- $problem := or .client_problem .problem .question }}
       {{- $problemLabel := cond (isset . "question") "Question" (cond (isset . "client_problem") "Client problem" "Problem") }}
@@ -113,7 +115,7 @@
   </section>
 
   <section class="sec wrap" id="education" aria-labelledby="edu-title">
-    <h2 id="edu-title" class="sec__title">Education</h2>
+    <header class="sec__head"><h2 id="edu-title" class="sec__title">Education</h2><span class="sec__meta">{{ len $d.education }} degrees</span></header>
     <div class="edu">
       <div class="edu__col">
         {{- range $d.education }}
@@ -140,7 +142,7 @@
   {{ partial "rule.html" }}
 
   <section class="sec wrap contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="contact__title reveal">{{ $d.contact.title }}</h2>
+    <h2 id="contact-title" class="contact__title reveal">{{ with $d.contact.tagline }}{{ . }}{{ else }}{{ $d.contact.title }}{{ end }}</h2>
     <p class="contact__text reveal">{{ $d.contact.text }}</p>
     <div class="actions actions--big reveal">
       <a class="btn btn--big" href="mailto:{{ $d.contact.email }}">Email me</a>
