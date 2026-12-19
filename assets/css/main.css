@@ -335,7 +335,7 @@ body { font-size: 1.0625rem; }
 .brand { font-size: .8rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; }
 .nav a { font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, .75fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(56px, 9vw, 128px) clamp(64px, 9vw, 120px); }
+.hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) minmax(0, .75fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(56px, 9vw, 128px) clamp(64px, 9vw, 120px); }
 .hero__name { margin: 0; font-weight: 300; font-size: clamp(3.6rem, 9.4vw, 9.25rem); line-height: .9; letter-spacing: -.035em; text-transform: uppercase; }
 .hero__name span { display: block; }
 .hero__name span:last-child { color: var(--yellow); }
@@ -345,10 +345,10 @@ body { font-size: 1.0625rem; }
 .btn--ghost { background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1.5px rgba(241, 239, 230, .45); }
 .btn--ghost:hover { background: rgba(241, 239, 230, .06); box-shadow: inset 0 0 0 1.5px var(--chalk); }
 .btn--big { font-size: .85rem; padding: 20px 34px; }
-.hero__photo { margin: 0; justify-self: center; width: 100%; max-width: 360px; padding: 10px; border-radius: 8px; background: var(--navy-2); box-shadow: 0 0 0 1px rgba(241, 239, 230, .1); }
+.hero__photo { order: -1; margin: 0; justify-self: start; width: 100%; max-width: 360px; padding: 10px; border-radius: 8px; background: var(--navy-2); box-shadow: 0 0 0 1px rgba(241, 239, 230, .1); }
 .hero__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 4px; }
 .hero__side { align-self: center; }
-.hero__tagline { padding-block: 22px; border-block: 1px solid rgba(241, 239, 230, .14); font-size: .82rem; font-weight: 600; line-height: 2.05; letter-spacing: .2em; text-transform: uppercase; color: var(--chalk); text-wrap: pretty; }
+.hero__tagline { padding-block: 22px; border-block: 1px solid rgba(241, 239, 230, .14); font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; color: var(--chalk); text-wrap: balance; }
 .now { display: grid; gap: 14px; margin-top: 22px; }
 .now a { display: grid; gap: 2px; color: var(--chalk); text-decoration: none; }
 .now__k { font-size: .68rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--sky); }
@@ -366,7 +366,7 @@ body { font-size: 1.0625rem; }
 .job__meta { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); margin-top: 10px; }
 .job__list li { font-size: 1.0625rem; }
 
-.proj__title { font-size: .95rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.45; }
+.proj__title { font-size: clamp(1.15rem, 1.6vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
 .proj__sum { font-size: .97rem; }
 
 .edu__item h3 { font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; }
@@ -376,7 +376,7 @@ body { font-size: 1.0625rem; }
 .contact__title { font-weight: 300; font-size: clamp(3rem, 8.4vw, 8rem); line-height: .92; letter-spacing: -.035em; text-transform: uppercase; max-width: 12ch; }
 
 @media (max-width: 1100px) {
-  .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .hero__side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .hero__tagline { align-self: start; }
   .now { margin-top: 0; }
@@ -394,5 +394,5 @@ body { font-size: 1.0625rem; }
 .hero__name { font-size: clamp(3.2rem, 6.4vw, 6.6rem); }
 .hero .actions .link { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
-@media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } .hero__name { font-size: clamp(3rem, 9vw, 6rem); } }
+@media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } .hero__name { font-size: clamp(3rem, 9vw, 6rem); } }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero__name { font-size: clamp(2.8rem, 14vw, 4.4rem); } }
