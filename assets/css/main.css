@@ -390,7 +390,7 @@ body { font-size: 1.0625rem; }
 }
 
 /* fit pass */
-.hero { grid-template-columns: minmax(0, 1.55fr) minmax(0, .55fr) minmax(0, .8fr); }
+.hero { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
 .hero__name { font-size: clamp(3.2rem, 6.4vw, 6.6rem); }
 .hero .actions .link { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
