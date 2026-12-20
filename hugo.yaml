@@ -124,7 +124,7 @@ params:
     enable: true
     items:
       - title: "Bakery Demand & Inventory Analytics"
-        content: "Five-person team project (Aug 2026 - ongoing) for a small bakery-cafe: a weekly demand forecast, a phone stock scanner, an online ordering site and an inventory planner. I built the data foundation, loading 18,000 point-of-sale rows into a shared Supabase (PostgreSQL) database, cleaning them with SQL views and adding the ingredients and recipes layer that turns sales into ingredient usage. On top of it I wrote the Python inventory planner: it converts the weekly forecast into a purchase plan under periodic-review, reorder-point and two-bin policies, allowing for shelf life, lead times, pack sizes and expiry. It runs daily on GitHub Actions and writes the plan and a product- and ingredient-level dashboard back to the database for the owner's admin page."
+        content: "Five-person team project (Aug 2026 - ongoing) for a small bakery-cafe: a weekly demand forecast, a phone stock scanner, an online ordering site and an inventory planner. I built the data foundation, loading 21,000 point-of-sale rows into a shared Supabase (PostgreSQL) database, cleaning them with SQL views and adding the ingredients and recipes layer that turns sales into ingredient usage. On top of it I wrote the Python inventory planner: it converts the weekly forecast into a purchase plan under reorder-point, periodic-count, two-bin and red-line policies, allowing for shelf life, lead times, pack sizes and expiry. It runs daily on GitHub Actions and writes the plan and a product- and ingredient-level dashboard back to the database for the owner's admin page."
         badges:
           - "Python"
           - "SQL"
@@ -136,9 +136,11 @@ params:
         links:
           - icon: fab fa-github
             url: https://github.com/Sora-coder001/bakery-inventory-planner
+          - icon: fab fa-github
+            url: https://github.com/santiagovelasquezchang/bakery-demand-forecasting
         featured:
-          name: "Team repo"
-          link: https://github.com/santiagovelasquezchang/bakery-demand-forecasting
+          name: "Project page"
+          link: https://santiagovelasquezchang.github.io/bakery-demand-forecasting/
       - title: "Ad Click Prediction"
         content: "Class competition scored on ROC-AUC, predicting click probability for 20,000 ad impressions with only a 1.35% click rate. Flagged missing-value sentinels as features, engineered tenure and session ratios, and blended Random Forest, Extra Trees, LightGBM, XGBoost and logistic regression using out-of-fold weights from 5-fold stratified CV. Best ensemble reached 0.798 OOF AUC."
         badges:
