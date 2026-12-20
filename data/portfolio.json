@@ -87,6 +87,10 @@
       ],
       "links": [
         {
+          "label": "Project page",
+          "url": "https://santiagovelasquezchang.github.io/bakery-demand-forecasting/"
+        },
+        {
           "label": "My repo",
           "url": "https://github.com/Sora-coder001/bakery-inventory-planner"
         },
