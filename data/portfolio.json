@@ -180,7 +180,7 @@
       "title": "Ad Click Prediction",
       "problem": "Rank 20,000 ad impressions by how likely each is to be clicked. Only 1.35% of the 60,000 training impressions were clicked, so a model that predicts \"no click\" every time is 98.65% accurate and useless; the competition is scored on ROC-AUC and the submission is a probability for every impression.",
       "approach": "Data preparation: dropped rows with no target; five numeric fields used -1 to mean \"unavailable\", so each got its own missing-value flag before being set to blank, keeping the fact that data was missing as a signal. Added three engineered features (publisher tenure ratio, session intensity, cookie-to-session ratio), filled missing categories with the most common value and one-hot encoded train and test together so their columns always match. Each model got the input it handles best: LightGBM and XGBoost read missing values natively, Random Forest and Extra Trees used median-filled data, and logistic regression used median imputation plus standard scaling. Modeling: compared seven models (Random Forest, Extra Trees, HistGradientBoosting, LightGBM, XGBoost, CatBoost and logistic regression), tuned LightGBM and XGBoost with randomized search and early stopping on validation AUC, and tuned logistic regression's regularization over nine strengths, comparing ridge (L2) against lasso (L1). Every model was scored on out-of-fold predictions from stratified 5-fold cross-validation, so all were compared on the same unseen rows. Blend weights were then optimized with Nelder-Mead to maximize out-of-fold ROC-AUC on raw probabilities, and the final models were refit on all 60,000 rows using the average best boosting round from cross-validation. The full pipeline is packaged as reusable Python scripts and a notebook with three model versions.",
-      "result": "0.799 out-of-fold ROC-AUC for the weighted blend, above the best single model (LightGBM, 0.797), XGBoost (0.795), ridge logistic regression (0.783), Extra Trees (0.765) and Random Forest (0.752). The optimizer gave LightGBM a weight of about 0.79 and logistic regression about 0.18, and almost nothing to XGBoost, CatBoost and HistGradientBoosting: they were too similar to LightGBM to add anything, while the linear model's different errors made it worth keeping.",
+      "result": "0.798 out-of-fold ROC-AUC for the weighted blend, above the best single model (LightGBM, 0.797), XGBoost (0.795), ridge logistic regression (0.783), Extra Trees (0.765) and Random Forest (0.752). The optimizer gave LightGBM a weight of about 0.79 and logistic regression about 0.18, and almost nothing to XGBoost, CatBoost and HistGradientBoosting: they were too similar to LightGBM to add anything, while the linear model's different errors made it worth keeping.",
       "tools": [
         "Python",
         "scikit-learn",
@@ -222,10 +222,10 @@
         {
           "icon": "rank",
           "label": "Ranked 20,000",
-          "detail": "0.799 ROC-AUC"
+          "detail": "0.798 ROC-AUC"
         }
       ],
-      "summary": "Because only 1.35% of training impressions resulted in a click, overall accuracy was a misleading measure. I tested seven models, tuned the strongest, and combined them into a weighted ensemble that ranks 20,000 impressions by click probability, reaching an out-of-fold ROC-AUC of 0.799."
+      "summary": "Because only 1.35% of training impressions resulted in a click, overall accuracy was a misleading measure. I tested seven models, tuned the strongest, and combined them into a weighted ensemble that ranks 20,000 impressions by click probability, reaching an out-of-fold ROC-AUC of 0.798."
     }
   ],
   "education": [
