@@ -133,7 +133,7 @@
     },
     {
       "title": "Real-Time Retail Data Pipeline on Google Cloud",
-      "problem": "A 65-store coffee chain heard about store problems days late, usually once a bad review had gone viral. (Oct - Dec 2026.)",
+      "problem": "A fictional 65-store coffee chain hears about store problems days late, usually once a bad review has gone viral. (Oct - Dec 2026.)",
       "approach": "Consolidated three point-of-sale systems into one BigQuery schema, with live sales and reviews streaming through Pub/Sub and file deliveries loaded by a Cloud Run function that deduplicates by source_file before reloading. An hourly query labels every review by topic and sentiment through AI.GENERATE, validating output so malformed responses are retried rather than stored. Scheduled checks every 15 minutes email a manager through Cloud Monitoring, and an ARIMA_PLUS model forecasts 14 days of revenue.",
       "result": "Caught a 12-review one-star burst at a single store within 20 minutes, and a drink selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.",
       "tools": [
@@ -174,7 +174,7 @@
           "detail": "15-minute checks, 14-day ARIMA forecast"
         }
       ],
-      "summary": "A 65-store coffee chain often heard about store problems days late, usually after a bad review had spread. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in and emails a manager when something looks wrong. It caught a burst of one-star reviews at one store within 20 minutes, and costs about $140 a year to run."
+      "summary": "A fictional 65-store coffee chain hears about store problems days late, usually after a bad review has spread. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in and emails a manager when something looks wrong. It caught a burst of one-star reviews at one store within 20 minutes, and costs about $140 a year to run."
     },
     {
       "title": "Ad Click Prediction",
