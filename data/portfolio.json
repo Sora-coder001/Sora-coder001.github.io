@@ -74,7 +74,7 @@
   ],
   "projects": [
     {
-      "title": "Bakery-Cafe Demand & Inventory Planning: Client Engagement",
+      "title": "Bakery-Cafe Demand & Inventory Planning",
       "client_problem": "A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Aug 2026 - present; client kept anonymous.)",
       "approach": "Built a data pipeline in Supabase (PostgreSQL) that cleans 18,000 point-of-sale rows with SQL views and brings in orders from the online ordering site and phone stock scans. On top of it sits a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.",
       "delivery": "The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.",
