@@ -44,14 +44,16 @@
     ],
     "tools_and_methods": [
       "SQL (PostgreSQL / Supabase, BigQuery)",
-      "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost)",
-      "Power BI",
+      "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost, CatBoost)",
+      "Power BI, Tableau and Looker",
       "Advanced Excel",
       "SAP MM",
-      "GitHub Actions",
+      "Google Cloud (Pub/Sub, Cloud Run)",
+      "GitHub Actions and n8n",
       "Root-cause analysis (8D, 5-Why)",
       "Lean Six Sigma and SPC",
       "Inventory planning and safety stock",
+      "Forecasting and predictive modeling",
       "Statistical modeling"
     ]
   },
@@ -222,48 +224,6 @@
         }
       ],
       "summary": "Because only 1.35% of training impressions resulted in a click, overall accuracy was a misleading measure of performance. I developed an ensemble of five models that ranks impressions by click probability, achieving an out-of-fold ROC-AUC of 0.798."
-    },
-    {
-      "title": "Stock Market: Data Visualization & Price Forecasting",
-      "question": "How have four companies’ prices moved, and how closely do they move together?",
-      "approach": "Analyzed historical prices with NumPy and Pandas, visualized price and volume trends, computed 9-, 14- and 44-day moving averages and average daily returns, and evaluated cross-stock correlation with Seaborn. Built an LSTM model in TensorFlow to forecast future prices. August 2022.",
-      "tools": [
-        "Python",
-        "Pandas",
-        "Matplotlib",
-        "Seaborn",
-        "TensorFlow"
-      ],
-      "links": [],
-      "illustration": "stock",
-      "flow": [
-        {
-          "icon": "candles",
-          "label": "Prices",
-          "detail": "historical data for 4 companies"
-        },
-        {
-          "icon": "trend",
-          "label": "Moving averages",
-          "detail": "9-, 14- and 44-day"
-        },
-        {
-          "icon": "percent",
-          "label": "Daily returns",
-          "detail": "average return per stock"
-        },
-        {
-          "icon": "grid",
-          "label": "Correlation",
-          "detail": "co-movement across stocks"
-        },
-        {
-          "icon": "net",
-          "label": "LSTM forecast",
-          "detail": "built in TensorFlow"
-        }
-      ],
-      "summary": "I analysed the historical price behaviour of four publicly traded companies using moving averages, daily returns and cross-stock correlation. I then developed an LSTM model in TensorFlow to forecast future price movements."
     }
   ],
   "education": [
@@ -271,11 +231,13 @@
       "degree": "Master of Science in Business Analytics and Information Management",
       "school": "Purdue University, Daniels School of Business",
       "url": "https://business.purdue.edu/",
-      "dates": "2026 – Expected Aug 2027",
+      "dates": "2026 – Expected Dec 2027",
       "coursework": [
         "Data Mining",
         "Business Analysis",
-        "Management of Organizational Data"
+        "Management of Organizational Data",
+        "Cloud Computing",
+        "AI for Business Decisions"
       ]
     },
     {
@@ -324,7 +286,7 @@
     {
       "label": "Current",
       "value": "MS in Business Analytics, Purdue",
-      "note": "Daniels School of Business · 2026 – Aug 2027",
+      "note": "Daniels School of Business · 2026 – Dec 2027",
       "href": "#education"
     },
     {

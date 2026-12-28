@@ -394,5 +394,6 @@ body { font-size: 1.0625rem; }
 .hero__name { font-size: clamp(2.6rem, 4.8vw, 4.8rem); }
 .hero .actions .link { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+@media (max-width: 900px) { .proj { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } .hero__name { font-size: clamp(2.4rem, 6.4vw, 4.2rem); } }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero__name { font-size: clamp(2.2rem, 11vw, 3.4rem); } }
