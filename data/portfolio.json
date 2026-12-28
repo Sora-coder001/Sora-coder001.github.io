@@ -129,7 +129,7 @@
           "detail": "137 raw materials, refreshed daily"
         }
       ],
-      "summary": "A local bakery-cafe ran on gut feel, paper stock counts and phone orders. Our team of five replaced that with one connected system. Past sales feed a weekly demand forecast, recipes turn the forecast into ingredients, and inventory rules turn those into a purchase plan. The owners see it all on a dashboard in their website's admin portal, alongside online cake orders and phone stock scans. In an 11-week test, the forecast missed total weekly sales by 6.9%, against 13.2% for repeating last week. My part: the shared database, data cleaning, inventory layer and dashboard."
+      "summary": "A local bakery-cafe ran on gut feel, paper stock counts and phone orders. Our team of five replaced that with one data-driven operations system. Past sales feed a weekly demand forecast, recipes turn the forecast into ingredients, and inventory rules turn those into a purchase plan. The owners see it all on a dashboard in their website's admin portal, alongside online cake orders and phone stock scans. In an 11-week test, the forecast missed total weekly sales by 6.9%, against 13.2% for repeating last week. My part: the shared database, data cleaning, inventory layer and dashboard."
     },
     {
       "title": "Real-Time Retail Data Pipeline on Google Cloud",
