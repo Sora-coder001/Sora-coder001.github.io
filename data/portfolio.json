@@ -129,7 +129,7 @@
           "detail": "137 raw materials, refreshed daily"
         }
       ],
-      "summary": "I worked with a team of four to help a local bakery-cafe replace intuition-based ordering with data-driven inventory planning. Together we built a dashboard that turns each week's demand forecast into a purchase plan, and I built the automated data pipeline that powers the forecasting models and the cafe's website."
+      "summary": "A local bakery-cafe decided what to bake and buy from experience and counted stock on paper, so food was wasted on slow days and items sold out on busy ones. As part of a student team, I built the shared database, the data pipeline that cleans the sales data, and the dashboard. Rebuilt every morning, the dashboard shows the owners how much of each product is likely to sell and which ingredients to order."
     },
     {
       "title": "Real-Time Retail Data Pipeline on Google Cloud",
