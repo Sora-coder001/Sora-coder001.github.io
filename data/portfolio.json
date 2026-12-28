@@ -174,7 +174,7 @@
           "detail": "15-minute checks, 14-day ARIMA forecast"
         }
       ],
-      "summary": "For a 65-store coffee chain that learned of store issues days after they occurred, I developed a real-time analytics pipeline on Google Cloud that monitors sales and customer reviews and alerts managers to anomalies. The system detected a surge of one-star reviews at a single store within 20 minutes, at an operating cost of about $140 per year."
+      "summary": "A 65-store coffee chain often heard about store problems days late, usually after a bad review had spread. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in and emails a manager when something looks wrong. It caught a burst of one-star reviews at one store within 20 minutes, and costs about $140 a year to run."
     },
     {
       "title": "Ad Click Prediction",
