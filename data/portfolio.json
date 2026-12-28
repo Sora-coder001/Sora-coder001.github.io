@@ -225,7 +225,7 @@
           "detail": "0.798 ROC-AUC"
         }
       ],
-      "summary": "Because only 1.35% of training impressions resulted in a click, overall accuracy was a misleading measure. I tested seven models, tuned the strongest, and combined them into a weighted ensemble that ranks 20,000 impressions by click probability, reaching an out-of-fold ROC-AUC of 0.798."
+      "summary": "Very few people click on online ads. In this competition's data, only about 1 in 74 ad views led to a click, which makes it hard to tell which ads are worth showing. My task was to rank 20,000 new ad views from most to least likely to be clicked. I tested seven models and blended them into one, which scored 0.798 ROC-AUC in cross-validation (0.5 is random guessing, 1.0 is perfect)."
     }
   ],
   "education": [
