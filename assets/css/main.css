@@ -387,6 +387,8 @@ body { font-size: 1.0625rem; }
   .hero__side { grid-template-columns: 1fr; gap: 0; }
   .now { margin-top: 22px; }
   .sec__head { flex-wrap: wrap; }
+  .nav { gap: 0 16px; }
+  .nav a { letter-spacing: .12em; }
 }
 
 /* fit pass */

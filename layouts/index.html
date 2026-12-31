@@ -117,25 +117,27 @@
   <section class="sec wrap" id="education" aria-labelledby="edu-title">
     <header class="sec__head"><h2 id="edu-title" class="sec__title">Education</h2><span class="sec__meta">{{ len $d.education }} degrees</span></header>
     <div class="edu">
-      <div class="edu__col">
-        {{- range $d.education }}
-        <article class="edu__item reveal">
-          <h3>{{ .degree }}</h3>
-          <p class="edu__school">{{ if .url }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .school }}</a>{{ else }}{{ .school }}{{ end }}</p>
-          <p class="edu__dates">{{ .dates }}</p>
-          {{- with .coursework }}<p class="edu__course">Coursework: {{ delimit . ", " }}</p>{{ end }}
-        </article>
-        {{- end }}
-      </div>
-      <div class="edu__col">
-        <h3 class="edu__sub reveal">Certifications</h3>
-        {{- range $d.leadership_and_certifications }}
-        <article class="edu__item edu__item--small reveal">
-          <h4>{{ .title }}</h4>
-          <p>{{ .details }}</p>
-        </article>
-        {{- end }}
-      </div>
+      {{- range $d.education }}
+      <article class="edu__item reveal">
+        <h3>{{ .degree }}</h3>
+        <p class="edu__school">{{ if .url }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .school }}</a>{{ else }}{{ .school }}{{ end }}</p>
+        <p class="edu__dates">{{ .dates }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{ partial "rule.html" }}
+
+  <section class="sec wrap" id="certifications" aria-labelledby="cert-title">
+    <header class="sec__head"><h2 id="cert-title" class="sec__title">Certifications</h2></header>
+    <div class="edu">
+      {{- range $d.certifications }}
+      <article class="edu__item edu__item--small reveal">
+        <h3>{{ if .url }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <p>{{ .details }}</p>
+      </article>
+      {{- end }}
     </div>
   </section>
 

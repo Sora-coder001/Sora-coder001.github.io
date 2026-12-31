@@ -12,6 +12,7 @@
     "Experience",
     "Projects",
     "Education",
+    "Certifications",
     "Contact"
   ],
   "hero": {
@@ -239,24 +240,29 @@
     {
       "degree": "Bachelor of Technology in Mechanical Engineering",
       "school": "COEP Technological University, Pune, India",
+      "url": "https://www.coeptech.ac.in/",
       "dates": "2019–23"
     }
   ],
-  "leadership_and_certifications": [
+  "certifications": [
     {
       "title": "Associate Data Engineer in SQL (Career Track)",
+      "url": "https://www.datacamp.com/completed/statement-of-accomplishment/track/b8711528bc90fe073c13eda40b1c3eb85ed753bc",
       "details": "DataCamp, December 2026."
     },
     {
       "title": "Associate Data Engineer in Snowflake (Career Track)",
+      "url": "https://www.datacamp.com/completed/statement-of-accomplishment/track/1eb11c868ebbc85f490fd1211a8c70315f6c9a3c",
       "details": "DataCamp, December 2026."
     },
     {
       "title": "Learn to Program: The Fundamentals",
+      "url": "https://www.coursera.org/account/accomplishments/records/0KT7I2Z9UD1Y",
       "details": "University of Toronto, December 2025."
     },
     {
       "title": "Data Science Bootcamp",
+      "url": "https://www.udemy.com/certificate/UC-0462dd4b-aabb-4813-80f5-3972c5252243/",
       "details": "Udemy, August 2022."
     }
   ],
