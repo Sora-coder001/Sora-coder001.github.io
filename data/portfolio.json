@@ -247,23 +247,28 @@
   "certifications": [
     {
       "title": "Associate Data Engineer in SQL (Career Track)",
-      "url": "https://www.datacamp.com/completed/statement-of-accomplishment/track/b8711528bc90fe073c13eda40b1c3eb85ed753bc",
+      "file": "certificates/datacamp-associate-data-engineer-sql.pdf",
       "details": "DataCamp, December 2026."
     },
     {
       "title": "Associate Data Engineer in Snowflake (Career Track)",
-      "url": "https://www.datacamp.com/completed/statement-of-accomplishment/track/1eb11c868ebbc85f490fd1211a8c70315f6c9a3c",
+      "file": "certificates/datacamp-associate-data-engineer-snowflake.pdf",
       "details": "DataCamp, December 2026."
     },
     {
       "title": "Learn to Program: The Fundamentals",
-      "url": "https://www.coursera.org/account/accomplishments/records/0KT7I2Z9UD1Y",
+      "file": "certificates/coursera-learn-to-program.pdf",
       "details": "University of Toronto, December 2025."
     },
     {
       "title": "Data Science Bootcamp",
-      "url": "https://www.udemy.com/certificate/UC-0462dd4b-aabb-4813-80f5-3972c5252243/",
+      "file": "certificates/udemy-data-science-bootcamp.pdf",
       "details": "Udemy, August 2022."
+    },
+    {
+      "title": "MATLAB Onramp",
+      "file": "certificates/mathworks-matlab-onramp.pdf",
+      "details": "MathWorks, May 2022."
     }
   ],
   "contact": {

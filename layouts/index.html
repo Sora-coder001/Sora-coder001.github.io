@@ -134,7 +134,7 @@
     <div class="edu">
       {{- range $d.certifications }}
       <article class="edu__item edu__item--small reveal">
-        <h3>{{ if .url }}<a class="link" href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <h3>{{ if .file }}<a class="link" href="{{ .file | relURL }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
         <p>{{ .details }}</p>
       </article>
       {{- end }}
