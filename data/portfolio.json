@@ -67,7 +67,7 @@
       "items": [
         "Power BI",
         "Tableau",
-        "Looker",
+        "Looker Studio",
         "Advanced Excel",
         "SAP MM"
       ]
@@ -100,7 +100,7 @@
     {
       "title": "Bakery-Cafe Demand & Inventory Planning",
       "client_problem": "A local bakery-cafe had no inventory or order tracking and reordered stock by feel. (Aug 2026 - present; client kept anonymous.)",
-      "approach": "Built a data pipeline in Supabase (PostgreSQL) that cleans 18,000 point-of-sale rows with SQL views and brings in orders from the online ordering site and phone stock scans. On top of it sits a weekly demand forecast for the top 18 cafe products (15.6% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.",
+      "approach": "Built a data pipeline in Supabase (PostgreSQL) that cleans about 21,000 point-of-sale rows with SQL views and brings in orders from the online ordering site and phone stock scans. On top of it sits a weekly demand forecast for the top 18 cafe products (15.9% store-level weekly WAPE). A recipes layer turns forecast sales into ingredient usage, and a Python planner converts it into a purchase plan for 137 raw materials: periodic review for class A, reorder point for class B, two-bin or red line for class C, with safety stock at 90-95% service levels, lead times, pack sizes and first-expiry-first-out shelf life.",
       "delivery": "The planner runs every morning on GitHub Actions and writes low, base and high purchase plans plus a product- and ingredient-level dashboard to the owners' admin page.",
       "tools": [
         "Python",
@@ -130,7 +130,7 @@
         {
           "icon": "receipt",
           "label": "POS sales",
-          "detail": "18,000 transactions plus online and phone orders"
+          "detail": "21,000 sales lines plus online and phone orders"
         },
         {
           "icon": "db",
@@ -157,9 +157,9 @@
     },
     {
       "title": "Real-Time Retail Data Pipeline on Google Cloud",
-      "problem": "A fictional 65-store coffee chain hears about store problems days late, usually once a bad review has gone viral. (Oct - Dec 2026.)",
-      "approach": "Consolidated three point-of-sale systems into one BigQuery schema, with live sales and reviews streaming through Pub/Sub and file deliveries loaded by a Cloud Run function that deduplicates by source_file before reloading. An hourly query labels every review by topic and sentiment through AI.GENERATE, validating output so malformed responses are retried rather than stored. Scheduled checks every 15 minutes email a manager through Cloud Monitoring, and an ARIMA_PLUS model forecasts 14 days of revenue.",
-      "result": "Caught a 12-review one-star burst at a single store within 20 minutes, and a drink selling at 3.3x its normal rate within a minute. Gemini matched hand labels on 92% of topics and 90% of sentiments, and the forecast held its 80% interval on 11 of 12 days. About $140/year to run.",
+      "problem": "A fictional 65-store coffee chain runs three different point-of-sale systems. Analysts combine the daily files by hand, so leadership sees sales late and finds out about store problems days after they happen. (Oct - Dec 2026.)",
+      "approach": "Sales and reviews stream in live through Pub/Sub, and daily sales files are loaded by a Cloud Run function the moment they land, replacing a file's old rows so nothing is counted twice. BigQuery puts all three systems into one format. Every hour, Gemini labels each new review by topic and sentiment (AI.GENERATE), and malformed labels are retried instead of stored. Three alerts are set up in Google Cloud: BigQuery checks every 15 minutes, and Cloud Monitoring emails the CEO and the people responsible when no sales have arrived from any store for 20 minutes during opening hours, one store gets a burst of one-star reviews, or a drink sells far above normal. An ARIMA_PLUS model forecasts 14 days of revenue, and a Looker Studio dashboard shows what customers complain about at each store.",
+      "result": "Each alert caught the problem it was built for within the hour: 12 one-star reviews in an hour at one store, a drink selling at 3.3x its usual rate, and a sales feed paused as a test. In a 50-review test, Gemini matched hand labels on 92% of topics and 90% of sentiments. Actual sales stayed inside the forecast's 80% range on 11 of 12 days. About $140 a year to run.",
       "tools": [
         "Google Cloud",
         "BigQuery",
@@ -195,10 +195,10 @@
         {
           "icon": "bell",
           "label": "Alerts + forecast",
-          "detail": "15-minute checks, 14-day ARIMA forecast"
+          "detail": "email to CEO and the people responsible, 14-day forecast"
         }
       ],
-      "summary": "A fictional 65-store coffee chain hears about store problems days late, usually after a bad review has spread. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in and emails a manager when something looks wrong. It caught a burst of one-star reviews at one store within 20 minutes, and costs about $140 a year to run."
+      "summary": "A fictional 65-store coffee chain hears about store problems days late. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in. Alerts email the CEO and the people responsible when something goes wrong: the sales feed goes quiet, a store gets a burst of one-star reviews, or a drink sells far above normal. Each alert caught a problem within the hour, and the pipeline costs about $140 a year to run."
     },
     {
       "title": "Ad Click Prediction",
@@ -249,7 +249,7 @@
           "detail": "0.798 ROC-AUC"
         }
       ],
-      "summary": "Very few people click on online ads. In this competition's data, only about 1 in 74 ad views led to a click, which makes it hard to tell which ads are worth showing. My task was to rank 20,000 new ad views from most to least likely to be clicked. I tested seven models and blended them into one, which scored 0.798 ROC-AUC in cross-validation (0.5 is random guessing, 1.0 is perfect)."
+      "summary": "Very few people click on online ads. In this competition's data, only about 1 in 74 ad views led to a click, which makes it hard to tell which ads are worth showing. My task was to rank 20,000 new ad views from most to least likely to be clicked. I tested seven models and blended the ones that worked best together. The blend scored 0.798 ROC-AUC in cross-validation (0.5 is random guessing, 1.0 is perfect)."
     }
   ],
   "education": [
