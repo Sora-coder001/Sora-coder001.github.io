@@ -49,6 +49,7 @@
       "Advanced Excel",
       "SAP MM",
       "Google Cloud (Pub/Sub, Cloud Run)",
+      "AI: Gemini (BigQuery), prompt design",
       "GitHub Actions and n8n",
       "Root-cause analysis (8D, 5-Why)",
       "Lean Six Sigma and SPC",
@@ -252,6 +253,14 @@
     {
       "title": "Structure Subsystem Engineer, COEP's Satellite Initiative (CSAT)",
       "details": "Part-time, Feb 2020 - Dec 2021. Developed a deployable aluminum solar sail mechanism, tested and refined its deployment through iterative design cycles, and contributed to the design of an H-shaped Yagi-Uda antenna holding system."
+    },
+    {
+      "title": "Associate Data Engineer in SQL (Career Track)",
+      "details": "DataCamp, December 2026."
+    },
+    {
+      "title": "Associate Data Engineer in Snowflake (Career Track)",
+      "details": "DataCamp, December 2026."
     },
     {
       "title": "Learn to Program: The Fundamentals",
