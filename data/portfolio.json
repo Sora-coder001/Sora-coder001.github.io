@@ -22,7 +22,7 @@
     "role": "Business Analyst",
     "location": "West Lafayette, IN",
     "headline": "I find out why operations underperform, then work with teams to fix it.",
-    "summary": "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes. Now completing an MS in Business Analytics and Information Management at Purdue, where I'm delivering a demand forecasting and inventory planning system for a bakery-cafe client.",
+    "summary": "Business Analyst with 3 years at JCB India, diagnosing supplier quality problems with SQL and Power BI and working with 20+ suppliers on the fixes. Now completing an MS in Business Analytics and Information Management at Purdue.",
     "buttons": [
       {
         "label": "Connect on LinkedIn",
@@ -88,7 +88,8 @@
       "title": "Business Analyst (Assistant Manager), Supplier Quality & Analytics",
       "dates": "Jul 2023 – Jul 2026",
       "bullets": [
-        "Gathered requirements from internal stakeholders and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers, working with them on process improvements at their plants.",
+        "Owned the quality of supplier parts in service on JCB machines, from finding improvement opportunities in issue data to confirming that the fixes solved the problem.",
+        "Gathered requirements from internal stakeholders and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers, checking parts and processes against standards and helping develop process and engineering changes to close the gaps.",
         "Analyzed field failure data and performance metrics across 20+ supplier accounts using SQL, Power BI and statistical analysis to isolate key drivers, recommending targeted improvements that reduced commodity issues PPM by 79% (2024-2025).",
         "Built a Power BI leakage-monitoring dashboard, turning raw quality data into recommendations for cross-functional leadership and cutting leakages by 48% (75% at four key suppliers).",
         "Developed automated KPI dashboards to track high-value A-class component replacements, scoping process fixes with stakeholders that cut replacements by 40%+ (2024-mid-2026).",
