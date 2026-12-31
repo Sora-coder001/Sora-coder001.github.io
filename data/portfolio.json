@@ -167,7 +167,8 @@
         "Cloud Run",
         "SQL",
         "Gemini / LLM",
-        "BigQuery ML"
+        "BigQuery ML",
+        "Looker Studio"
       ],
       "links": [],
       "illustration": "cloud",
@@ -198,7 +199,7 @@
           "detail": "email to CEO and the people responsible, 14-day forecast"
         }
       ],
-      "summary": "A fictional 65-store coffee chain hears about store problems days late. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in. Alerts email the CEO and the people responsible when something goes wrong: the sales feed goes quiet, a store gets a burst of one-star reviews, or a drink sells far above normal. Each alert caught a problem within the hour, and the pipeline costs about $140 a year to run."
+      "summary": "A fictional 65-store coffee chain hears about store problems days late. I built a Google Cloud pipeline that tracks sales and customer reviews as they come in. Alerts email the CEO and the people responsible when something goes wrong: the sales feed goes quiet, a store gets a burst of one-star reviews, or a drink sells far above normal. A Looker Studio dashboard shows what customers praise and complain about at each store. Each alert caught a problem within the hour, and the pipeline costs about $140 a year to run."
     },
     {
       "title": "Ad Click Prediction",
