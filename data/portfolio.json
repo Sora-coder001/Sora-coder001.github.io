@@ -9,6 +9,7 @@
   },
   "navigation": [
     "About",
+    "Skills",
     "Experience",
     "Projects",
     "Education",
@@ -42,23 +43,44 @@
     "paragraphs": [
       "I'm a Business Analyst who starts with the business problem, not the dataset. For three years on JCB India's Supplier Quality & Analytics team, I gathered requirements from internal stakeholders, used SQL and automated Power BI dashboards to pinpoint what was driving supplier defects, and led root-cause analysis (8D, 5-Why) with 20+ international and domestic suppliers through to process fixes at their plants. That work reduced commodity issues PPM by 79%, leakages by 48%, and A-class component replacements by 40%+.",
       "I'm now pursuing an MS in Business Analytics and Information Management at Purdue's Daniels School of Business, adding demand forecasting, predictive modeling and cloud data pipelines to that foundation. I'm interested in roles across business analytics, product management, consulting and supply chain, wherever data needs to become a decision people act on."
-    ],
-    "tools_and_methods": [
-      "SQL (PostgreSQL / Supabase, BigQuery)",
-      "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost, CatBoost)",
-      "Power BI, Tableau and Looker",
-      "Advanced Excel",
-      "SAP MM",
-      "Google Cloud (Pub/Sub, Cloud Run)",
-      "AI: Gemini (BigQuery), prompt design",
-      "GitHub Actions and n8n",
-      "Root-cause analysis (8D, 5-Why)",
-      "Lean Six Sigma and SPC",
-      "Inventory planning and safety stock",
-      "Forecasting and predictive modeling",
-      "Statistical modeling"
     ]
   },
+  "skills": [
+    {
+      "group": "Languages and data",
+      "items": [
+        "SQL (PostgreSQL / Supabase)",
+        "Python (Pandas, NumPy, scikit-learn, LightGBM, XGBoost, CatBoost)",
+        "Snowflake"
+      ]
+    },
+    {
+      "group": "Cloud and developer tools",
+      "items": [
+        "Google Cloud (BigQuery, Gemini, Pub/Sub, Cloud Run)",
+        "Prompt design",
+        "GitHub"
+      ]
+    },
+    {
+      "group": "Reporting and business systems",
+      "items": [
+        "Power BI",
+        "Tableau",
+        "Looker",
+        "Advanced Excel",
+        "SAP MM"
+      ]
+    },
+    {
+      "group": "Methods",
+      "items": [
+        "Problem-solving tools (8D, 5-Why, DMAIC)",
+        "Lean Six Sigma",
+        "SPC"
+      ]
+    }
+  ],
   "experience": [
     {
       "company": "JCB India",

@@ -48,11 +48,21 @@
         {{- range $d.about.paragraphs }}<p>{{ partial "hl.html" . }}</p>{{ end }}
       </div>
     </div>
-    <div class="tools reveal">
-      <h3 class="tools__title">Tools and methods</h3>
-      <ul class="tools__list">
-        {{- range $d.about.tools_and_methods }}<li>{{ . }}</li>{{ end }}
-      </ul>
+  </section>
+
+  {{ partial "rule.html" }}
+
+  <section class="sec wrap" id="skills" aria-labelledby="skills-title">
+    <header class="sec__head"><h2 id="skills-title" class="sec__title">Skills</h2></header>
+    <div class="edu">
+      {{- range $d.skills }}
+      <div class="reveal">
+        <h3 class="tools__title">{{ .group }}</h3>
+        <ul class="skills__list">
+          {{- range .items }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+      {{- end }}
     </div>
   </section>
 
